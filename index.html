@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Santiago Prado Rodríguez — Física, DSP &amp; Machine Learning</title>
+  <meta name="description" content="Portfolio de Santiago Prado Rodríguez. Estudiante avanzado de Ciencias Físicas (UBA), procesamiento de señales digitales (DSP), machine learning en series temporales, automatización en Python e ingeniería de audio digital." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            base: '#1E1E1E',
+            surface: '#262425',
+            surfaceAlt: '#2B292A',
+            ink: '#F5F5F5',
+            inkSecondary: '#B8B5B6',
+            inkMuted: '#8A8688',
+            accent: '#7DA6B8',
+            cta: '#EAE6E1',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-base: #1E1E1E;
+      --bg-surface: #262425;
+      --bg-surface-alt: #2B292A;
+      --border-subtle: rgba(245, 245, 245, 0.10);
+      --border-hover: rgba(245, 245, 245, 0.24);
+      --text-primary: #F5F5F5;
+      --text-secondary: #B8B5B6;
+      --text-muted: #8A8688;
+      --accent: #7DA6B8;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .card-surface {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .card-surface:hover {
+      border-color: var(--border-hover);
+      background-color: var(--bg-surface-alt);
+    }
+
+    .nav-link.active {
+      color: var(--accent);
+    }
+
+    /* Subtle reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1E1E1E;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #383536;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4C484A;
+    }
+
+    /* Print styles: Output clean monochrome A4 CV document */
+    @media print {
+      @page {
+        size: A4;
+        margin: 14mm 16mm;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #111111 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      body > *:not(#cv-modal) {
+        display: none !important;
+      }
+      #cv-modal {
+        position: static !important;
+        inset: auto !important;
+        display: block !important;
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      #cv-modal-backdrop,
+      #cv-modal-toolbar {
+        display: none !important;
+      }
+      #cv-modal-dialog {
+        max-width: 100% !important;
+        max-height: none !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        background: #FFFFFF !important;
+        margin: 0 !important;
+      }
+      #cv-print-area {
+        padding: 0 !important;
+        color: #111111 !important;
+        overflow: visible !important;
+      }
+      #cv-print-area a {
+        color: #111111 !important;
+        text-decoration: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-base text-ink selection:bg-accent/30 selection:text-ink overflow-x-hidden">
+
+  <!-- ==================== STICKY NAVIGATION ==================== -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-base/85 backdrop-blur-md border-b border-white/10">
+    <nav class="max-w-5xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between" aria-label="Navegación principal">
+      <!-- Brand / Monogram -->
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="font-mono text-xs px-2 py-1 rounded bg-surfaceAlt border border-white/10 text-accent group-hover:border-accent/50 transition-colors">
+          SPR
+        </span>
+        <span class="text-sm font-medium tracking-tight text-ink hidden sm:inline">
+          Santiago Prado Rodríguez
+        </span>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden md:flex items-center gap-7 text-sm text-inkSecondary">
+        <a href="#about" class="nav-link hover:text-ink transition-colors" data-i18n="nav.about">Sobre mí</a>
+        <a href="#experience" class="nav-link hover:text-ink transition-colors" data-i18n="nav.experience">Experiencia</a>
+        <a href="#projects" class="nav-link hover:text-ink transition-colors" data-i18n="nav.projects">Proyectos</a>
+        <a href="#skills" class="nav-link hover:text-ink transition-colors" data-i18n="nav.skills">Habilidades</a>
+        <a href="#contact" class="nav-link hover:text-ink transition-colors" data-i18n="nav.contact">Contacto</a>
+      </div>
+
+      <!-- Right Controls: Language Toggle & Mobile Menu Button -->
+      <div class="flex items-center gap-3">
+        <div class="inline-flex items-center rounded-md bg-surface border border-white/10 p-0.5 font-mono text-xs" role="group" aria-label="Selector de idioma">
+          <button id="lang-es" type="button" class="px-2.5 py-1 rounded transition-colors cursor-pointer" aria-pressed="true">ES</button>
+          <button id="lang-en" type="button" class="px-2.5 py-1 rounded transition-colors cursor-pointer" aria-pressed="false">EN</button>
+        </div>
+
+        <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-md text-inkSecondary hover:text-ink hover:bg-surface border border-transparent hover:border-white/10 transition-colors" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobile-drawer" class="hidden md:hidden bg-surface border-b border-white/10 px-5 py-4 space-y-1">
+      <a href="#about" class="mobile-nav-link block py-2.5 px-3 rounded-md text-sm text-inkSecondary hover:text-ink hover:bg-surfaceAlt transition-colors" data-i18n="nav.about">Sobre mí</a>
+      <a href="#experience" class="mobile-nav-link block py-2.5 px-3 rounded-md text-sm text-inkSecondary hover:text-ink hover:bg-surfaceAlt transition-colors" data-i18n="nav.experience">Experiencia</a>
+      <a href="#projects" class="mobile-nav-link block py-2.5 px-3 rounded-md text-sm text-inkSecondary hover:text-ink hover:bg-surfaceAlt transition-colors" data-i18n="nav.projects">Proyectos</a>
+      <a href="#skills" class="mobile-nav-link block py-2.5 px-3 rounded-md text-sm text-inkSecondary hover:text-ink hover:bg-surfaceAlt transition-colors" data-i18n="nav.skills">Habilidades</a>
+      <a href="#contact" class="mobile-nav-link block py-2.5 px-3 rounded-md text-sm text-inkSecondary hover:text-ink hover:bg-surfaceAlt transition-colors" data-i18n="nav.contact">Contacto</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== 01. HERO SECTION ==================== -->
+    <section id="hero" class="relative min-h-[82vh] flex items-center pt-24 pb-20 border-b border-white/10 overflow-hidden">
+      <!-- Subtle Real-Time 3-Channel sEMG / Oscilloscope Canvas -->
+      <canvas id="signal-canvas" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+
+      <div class="relative z-10 max-w-5xl mx-auto px-5 sm:px-6 w-full">
+        <div class="max-w-3xl">
+          <!-- Monospace Kicker -->
+          <p class="font-mono text-xs tracking-wider text-accent uppercase mb-4 flex items-center gap-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-accent/80"></span>
+            <span>BUENOS AIRES, AR · UBA FCEyN</span>
+          </p>
+
+          <!-- Name -->
+          <h1 class="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-ink leading-[1.1] mb-4">
+            Santiago Prado Rodríguez
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="text-lg sm:text-xl text-inkSecondary font-normal mb-5" data-i18n="hero.subtitle">
+            Estudiante Avanzado de Ciencias Físicas – UBA
+          </p>
+
+          <!-- 2-line Summary -->
+          <p class="text-sm sm:text-base text-inkMuted leading-relaxed max-w-2xl mb-9" data-i18n="hero.summary">
+            Tesis en el Laboratorio de Sistemas Dinámicos. Procesamiento de señales digitales (DSP), machine learning en series temporales, automatización en Python e ingeniería de audio digital.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="https://github.com/santiagopradorodriguez" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-cta text-base text-sm font-medium hover:bg-white transition-colors">
+              <!-- GitHub Icon -->
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/santiago-prado-rodriguez-3bb16a2aa" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface border border-white/15 text-ink text-sm font-medium hover:border-white/30 hover:bg-surfaceAlt transition-colors">
+              <!-- LinkedIn Icon -->
+              <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <button type="button" onclick="openCvModal('es')"
+               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface border border-white/15 text-inkSecondary hover:text-ink hover:border-accent/50 hover:bg-surfaceAlt text-sm font-mono transition-colors cursor-pointer">
+              <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span>CV (ES)</span>
+            </button>
+
+            <button type="button" onclick="openCvModal('en')"
+               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface border border-white/15 text-inkSecondary hover:text-ink hover:border-accent/50 hover:bg-surfaceAlt text-sm font-mono transition-colors cursor-pointer">
+              <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span>CV (EN)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02. ABOUT SECTION ==================== -->
+    <section id="about" class="py-20 sm:py-24 border-b border-white/10">
+      <div class="max-w-5xl mx-auto px-5 sm:px-6 reveal">
+        <div class="flex items-baseline gap-3 mb-10">
+          <span class="font-mono text-xs text-accent">01</span>
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink" data-i18n="about.title">Sobre mí</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <!-- Bio -->
+          <div class="lg:col-span-7">
+            <p class="text-base sm:text-lg text-inkSecondary leading-relaxed" data-i18n="about.bio">
+              Estudiante de último año de la Licenciatura en Ciencias Físicas en la UBA, realizando la tesis en el Laboratorio de Sistemas Dinámicos. Combino rigor matemático y procesamiento de señales digitales (DSP) con creatividad y formación autodidacta para llevar proyectos a resultados concretos, uniendo machine learning en series temporales, ingeniería de audio digital y automatización en Python.
+            </p>
+          </div>
+
+          <!-- Compact Metadata Panel -->
+          <div class="lg:col-span-5 card-surface rounded-xl p-5 sm:p-6 space-y-4">
+            <div class="flex flex-col gap-0.5 pb-3.5 border-b border-white/10">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-inkMuted" data-i18n="about.meta.locationLabel">Ubicación</span>
+              <span class="text-sm text-ink">Colegiales, CABA, Buenos Aires, Argentina</span>
+            </div>
+            <div class="flex flex-col gap-0.5 pb-3.5 border-b border-white/10">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-inkMuted" data-i18n="about.meta.educationLabel">Formación</span>
+              <span class="text-sm text-ink" data-i18n="about.meta.educationValue">Lic. en Ciencias Físicas (UBA)</span>
+            </div>
+            <div class="flex flex-col gap-0.5 pb-3.5 border-b border-white/10">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-inkMuted" data-i18n="about.meta.languagesLabel">Idiomas</span>
+              <span class="text-sm text-ink" data-i18n="about.meta.languagesValue">Español (Nativo) · Inglés (Intermedio)</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-inkMuted" data-i18n="about.meta.focusLabel">Enfoque</span>
+              <span class="font-mono text-xs text-accent">DSP · ML · Python · Audio Digital</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03. EXPERIENCE SECTION ==================== -->
+    <section id="experience" class="py-20 sm:py-24 border-b border-white/10">
+      <div class="max-w-5xl mx-auto px-5 sm:px-6 reveal">
+        <div class="flex items-baseline gap-3 mb-12">
+          <span class="font-mono text-xs text-accent">02</span>
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink" data-i18n="experience.title">Experiencia</h2>
+        </div>
+
+        <div class="relative border-l border-white/15 pl-6 sm:pl-8 space-y-10">
+          <!-- Experience Item 1 -->
+          <article class="relative">
+            <span class="absolute -left-[29px] sm:-left-[37px] top-1.5 w-2.5 h-2.5 rounded-full bg-accent ring-4 ring-base"></span>
+            <div class="card-surface rounded-xl p-5 sm:p-6">
+              <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-2">
+                <h3 class="text-lg font-medium text-ink" data-i18n="experience.item1.role">
+                  Investigador Tesista y Desarrollador de Software Científico
+                </h3>
+                <span class="font-mono text-xs text-accent shrink-0" data-i18n="experience.item1.period">
+                  Sep 2025 – Actualidad | Buenos Aires, Argentina
+                </span>
+              </div>
+              <p class="text-sm font-medium text-inkSecondary mb-4" data-i18n="experience.item1.org">
+                Laboratorio de Sistemas Dinámicos (UBA)
+              </p>
+              <ul class="space-y-2.5 text-sm text-inkSecondary leading-relaxed list-disc list-outside ml-4 marker:text-accent/70">
+                <li data-i18n="experience.item1.b1">
+                  Integrante del proyecto de decodificación de habla silenciosa con electromiografía de superficie (sEMG) facial de 3 canales.
+                </li>
+                <li data-i18n="experience.item1.b2">
+                  Desarrollo de una placa de amplificación sEMG de 3 canales y de la plataforma Ñandú EMG en Python para captura en tiempo real, procesamiento de señales digitales y modelado con machine learning.
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Experience Item 2 -->
+          <article class="relative">
+            <span class="absolute -left-[29px] sm:-left-[37px] top-1.5 w-2.5 h-2.5 rounded-full bg-white/30 ring-4 ring-base"></span>
+            <div class="card-surface rounded-xl p-5 sm:p-6">
+              <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-2">
+                <h3 class="text-lg font-medium text-ink" data-i18n="experience.item2.role">
+                  Analista Científico de Datos y Desarrollador Python
+                </h3>
+                <span class="font-mono text-xs text-inkMuted shrink-0" data-i18n="experience.item2.period">
+                  Ene 2026 – Jun 2026 | Remoto
+                </span>
+              </div>
+              <p class="text-sm font-medium text-inkSecondary mb-4">
+                ONG Sinergia
+              </p>
+              <ul class="space-y-2.5 text-sm text-inkSecondary leading-relaxed list-disc list-outside ml-4 marker:text-accent/70">
+                <li data-i18n="experience.item2.b1">
+                  Desarrollo de un mapa interactivo georreferenciado en Python para un proyecto de conservación de fauna y seguridad alimentaria comunitaria, orientado a definir zonas de preservación territorial y ubicación de cámaras trampa.
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 04. PROJECTS SECTION ==================== -->
+    <section id="projects" class="py-20 sm:py-24 border-b border-white/10">
+      <div class="max-w-5xl mx-auto px-5 sm:px-6 reveal">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div class="flex items-baseline gap-3">
+            <span class="font-mono text-xs text-accent">03</span>
+            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink" data-i18n="projects.title">Proyectos</h2>
+          </div>
+        </div>
+
+        <!-- Category Filter Bar -->
+        <div id="project-filters" class="flex flex-wrap gap-2 mb-8" role="tablist" aria-label="Filtrar proyectos por categoría">
+          <!-- Rendered dynamically by JS -->
+        </div>
+
+        <!-- Projects Grid -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 05. SKILLS & EDUCATION SECTION ==================== -->
+    <section id="skills" class="py-20 sm:py-24 border-b border-white/10">
+      <div class="max-w-5xl mx-auto px-5 sm:px-6 reveal">
+        <div class="flex items-baseline gap-3 mb-10">
+          <span class="font-mono text-xs text-accent">04</span>
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink" data-i18n="skills.title">Habilidades y Formación</h2>
+        </div>
+
+        <!-- Technical Skills Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
+          <div class="card-surface rounded-xl p-5 sm:p-6">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-accent mb-3" data-i18n="skills.cat1.title">Programación y Datos</h3>
+            <p class="text-sm text-inkSecondary leading-relaxed" data-i18n="skills.cat1.items">
+              Python, NumPy, SciPy, PyQt/PySide6, Git, Linux, LaTeX, flujos con herramientas de IA y automatización.
+            </p>
+          </div>
+          <div class="card-surface rounded-xl p-5 sm:p-6">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-accent mb-3" data-i18n="skills.cat2.title">Modelado y Señales</h3>
+            <p class="text-sm text-inkSecondary leading-relaxed" data-i18n="skills.cat2.items">
+              Procesamiento de Señales Digitales (DSP), Análisis de Series Temporales, Machine Learning, Deep Learning.
+            </p>
+          </div>
+          <div class="card-surface rounded-xl p-5 sm:p-6">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-accent mb-3" data-i18n="skills.cat3.title">Hardware y Audio</h3>
+            <p class="text-sm text-inkSecondary leading-relaxed" data-i18n="skills.cat3.items">
+              Adquisición de datos (NI-DAQ), Circuitos analógicos, Audio digital (DAWs, acústica).
+            </p>
+          </div>
+        </div>
+
+        <!-- Education & Selected Courses -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Education -->
+          <div class="card-surface rounded-xl p-5 sm:p-6">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-inkMuted mb-5" data-i18n="education.title">Educación</h3>
+            <div class="space-y-5">
+              <div>
+                <h4 class="text-base font-medium text-ink" data-i18n="education.uba.degree">Licenciatura en Ciencias Físicas</h4>
+                <p class="text-sm text-inkSecondary">Universidad de Buenos Aires (UBA), FCEyN</p>
+                <p class="font-mono text-xs text-accent mt-1" data-i18n="education.uba.status">Último año, realizando tesis</p>
+              </div>
+              <div class="pt-4 border-t border-white/10">
+                <h4 class="text-base font-medium text-ink" data-i18n="education.school.degree">Bachiller Técnico en Biotecnología</h4>
+                <p class="text-sm text-inkSecondary">Institución Educativa La Merced</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Selected Courses -->
+          <div class="card-surface rounded-xl p-5 sm:p-6">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-inkMuted mb-5" data-i18n="courses.title">Cursos y materias electivas destacadas</h3>
+            <ul class="space-y-3 text-sm text-inkSecondary leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <span class="text-accent font-mono text-xs mt-1">—</span>
+                <span><em class="not-italic text-ink">Métodos matemáticos para la neurociencia de sistemas y del comportamiento</em> (Sara Solla, DF-UBA)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-accent font-mono text-xs mt-1">—</span>
+                <span><em class="not-italic text-ink">Física y Música: Dinámica no lineal aplicada a la acústica</em> (DF-UBA)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-accent font-mono text-xs mt-1">—</span>
+                <span><em class="not-italic text-ink">Sistemas Complejos</em> / <em class="not-italic text-ink">Neurociencia</em></span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-accent font-mono text-xs mt-1">—</span>
+                <span><em class="not-italic text-ink">Exactas Programa 2023</em></span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 06. CONTACT SECTION ==================== -->
+    <section id="contact" class="py-20 sm:py-24">
+      <div class="max-w-5xl mx-auto px-5 sm:px-6 reveal">
+        <div class="flex items-baseline gap-3 mb-10">
+          <span class="font-mono text-xs text-accent">05</span>
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink" data-i18n="contact.title">Contacto</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Email -->
+          <div class="card-surface rounded-xl p-5 flex items-center justify-between gap-4">
+            <div class="min-w-0">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-inkMuted block mb-1">Email</span>
+              <a href="mailto:santiagopradorodriguez@gmail.com" class="text-sm sm:text-base text-ink hover:text-accent transition-colors truncate block">
+                santiagopradorodriguez@gmail.com
+              </a>
+            </div>
+            <button type="button" onclick="copyText('santiagopradorodriguez@gmail.com')" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-surfaceAlt border border-white/10 hover:border-accent/50 text-xs font-mono text-inkSecondary hover:text-ink transition-colors cursor-pointer" aria-label="Copiar email">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span data-i18n="contact.copy">Copiar</span>
+            </button>
+          </div>
+
+          <!-- Phone -->
+          <div class="card-surface rounded-xl p-5 flex items-center justify-between gap-4">
+            <div class="min-w-0">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-inkMuted block mb-1" data-i18n="contact.phoneLabel">Teléfono</span>
+              <a href="tel:+5491138068468" class="text-sm sm:text-base text-ink hover:text-accent transition-colors block">
+                +54 9 11 3806-8468
+              </a>
+            </div>
+            <button type="button" onclick="copyText('+54 9 11 3806-8468')" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-surfaceAlt border border-white/10 hover:border-accent/50 text-xs font-mono text-inkSecondary hover:text-ink transition-colors cursor-pointer" aria-label="Copiar teléfono">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span data-i18n="contact.copy">Copiar</span>
+            </button>
+          </div>
+
+          <!-- GitHub -->
+          <a href="https://github.com/santiagopradorodriguez" target="_blank" rel="noopener noreferrer" class="card-surface rounded-xl p-5 flex items-center justify-between gap-4 group">
+            <div class="min-w-0">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-inkMuted block mb-1">GitHub</span>
+              <span class="text-sm sm:text-base text-ink group-hover:text-accent transition-colors truncate block">
+                github.com/santiagopradorodriguez
+              </span>
+            </div>
+            <svg class="w-4 h-4 text-inkMuted group-hover:text-accent shrink-0 transition-colors" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+
+          <!-- LinkedIn -->
+          <a href="https://www.linkedin.com/in/santiago-prado-rodriguez-3bb16a2aa" target="_blank" rel="noopener noreferrer" class="card-surface rounded-xl p-5 flex items-center justify-between gap-4 group">
+            <div class="min-w-0">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-inkMuted block mb-1">LinkedIn</span>
+              <span class="text-sm sm:text-base text-ink group-hover:text-accent transition-colors truncate block">
+                linkedin.com/in/santiago-prado-rodriguez-3bb16a2aa
+              </span>
+            </div>
+            <svg class="w-4 h-4 text-inkMuted group-hover:text-accent shrink-0 transition-colors" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Location bar -->
+        <div class="mt-4 card-surface rounded-xl p-4 px-5 flex items-center gap-3 text-sm text-inkSecondary">
+          <svg class="w-4 h-4 text-accent shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span>Colegiales, CABA, Buenos Aires, Argentina</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-white/10 py-8">
+    <div class="max-w-5xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-inkMuted font-mono">
+      <p>© 2026 Santiago Prado Rodríguez</p>
+      <a href="#top" class="hover:text-accent transition-colors inline-flex items-center gap-1.5">
+        <span data-i18n="footer.backToTop">Volver arriba</span>
+        <span aria-hidden="true">↑</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-lg bg-surfaceAlt border border-accent/40 text-ink text-xs font-mono shadow-lg opacity-0 pointer-events-none translate-y-2 transition-all duration-200">
+    Copiado al portapapeles
+  </div>
+
+  <!-- ==================== PRINT-READY CV MODAL ==================== -->
+  <div id="cv-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title">
+    <!-- Backdrop -->
+    <div id="cv-modal-backdrop" class="fixed inset-0 bg-black/75 backdrop-blur-sm" onclick="closeCvModal()"></div>
+
+    <!-- Dialog -->
+    <div id="cv-modal-dialog" class="relative z-10 w-full max-w-3xl max-h-[90vh] flex flex-col rounded-xl bg-white text-neutral-900 shadow-2xl border border-neutral-300 overflow-hidden">
+      <!-- Modal Toolbar (hidden on print) -->
+      <div id="cv-modal-toolbar" class="flex items-center justify-between px-5 py-3 bg-[#1E1E1E] text-ink border-b border-white/10 shrink-0">
+        <div class="flex items-center gap-3">
+          <span id="cv-modal-title" class="font-mono text-xs text-accent">CV — ES</span>
+          <div class="inline-flex rounded bg-surface border border-white/10 p-0.5 font-mono text-[11px]">
+            <button type="button" id="cv-switch-es" onclick="renderCvContent('es')" class="px-2 py-0.5 rounded cursor-pointer">ES</button>
+            <button type="button" id="cv-switch-en" onclick="renderCvContent('en')" class="px-2 py-0.5 rounded cursor-pointer">EN</button>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-cta text-base text-xs font-medium hover:bg-white transition-colors cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span id="cv-print-btn-label">Imprimir / Guardar PDF</span>
+          </button>
+          <button type="button" onclick="closeCvModal()" class="p-1.5 rounded-md text-inkSecondary hover:text-ink hover:bg-surfaceAlt transition-colors cursor-pointer" aria-label="Cerrar vista previa de CV">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable CV Content -->
+      <div id="cv-print-area" class="p-6 sm:p-10 overflow-y-auto text-neutral-900 text-[13px] leading-relaxed">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /**
+     * Bilingual translations dictionary (ES / EN)
+     */
+    const I18N = {
+      es: {
+        'nav.about': 'Sobre mí',
+        'nav.experience': 'Experiencia',
+        'nav.projects': 'Proyectos',
+        'nav.skills': 'Habilidades',
+        'nav.contact': 'Contacto',
+        'hero.subtitle': 'Estudiante Avanzado de Ciencias Físicas – UBA',
+        'hero.summary': 'Tesis en el Laboratorio de Sistemas Dinámicos. Procesamiento de señales digitales (DSP), machine learning en series temporales, automatización en Python e ingeniería de audio digital.',
+        'about.title': 'Sobre mí',
+        'about.bio': 'Estudiante de último año de la Licenciatura en Ciencias Físicas en la UBA, realizando la tesis en el Laboratorio de Sistemas Dinámicos. Combino rigor matemático y procesamiento de señales digitales (DSP) con creatividad y formación autodidacta para llevar proyectos a resultados concretos, uniendo machine learning en series temporales, ingeniería de audio digital y automatización en Python.',
+        'about.meta.locationLabel': 'Ubicación',
+        'about.meta.educationLabel': 'Formación',
+        'about.meta.educationValue': 'Lic. en Ciencias Físicas (UBA)',
+        'about.meta.languagesLabel': 'Idiomas',
+        'about.meta.languagesValue': 'Español (Nativo) · Inglés (Intermedio)',
+        'about.meta.focusLabel': 'Enfoque',
+        'experience.title': 'Experiencia',
+        'experience.item1.role': 'Investigador Tesista y Desarrollador de Software Científico',
+        'experience.item1.period': 'Sep 2025 – Actualidad | Buenos Aires, Argentina',
+        'experience.item1.org': 'Laboratorio de Sistemas Dinámicos (UBA)',
+        'experience.item1.b1': 'Integrante del proyecto de decodificación de habla silenciosa con electromiografía de superficie (sEMG) facial de 3 canales.',
+        'experience.item1.b2': 'Desarrollo de una placa de amplificación sEMG de 3 canales y de la plataforma Ñandú EMG en Python para captura en tiempo real, procesamiento de señales digitales y modelado con machine learning.',
+        'experience.item2.role': 'Analista Científico de Datos y Desarrollador Python',
+        'experience.item2.period': 'Ene 2026 – Jun 2026 | Remoto',
+        'experience.item2.b1': 'Desarrollo de un mapa interactivo georreferenciado en Python para un proyecto de conservación de fauna y seguridad alimentaria comunitaria, orientado a definir zonas de preservación territorial y ubicación de cámaras trampa.',
+        'projects.title': 'Proyectos',
+        'skills.title': 'Habilidades y Formación',
+        'skills.cat1.title': 'Programación y Datos',
+        'skills.cat1.items': 'Python, NumPy, SciPy, PyQt/PySide6, Git, Linux, LaTeX, flujos con herramientas de IA y automatización.',
+        'skills.cat2.title': 'Modelado y Señales',
+        'skills.cat2.items': 'Procesamiento de Señales Digitales (DSP), Análisis de Series Temporales, Machine Learning, Deep Learning.',
+        'skills.cat3.title': 'Hardware y Audio',
+        'skills.cat3.items': 'Adquisición de datos (NI-DAQ), Circuitos analógicos, Audio digital (DAWs, acústica).',
+        'education.title': 'Educación',
+        'education.uba.degree': 'Licenciatura en Ciencias Físicas',
+        'education.uba.status': 'Último año, realizando tesis',
+        'education.school.degree': 'Bachiller Técnico en Biotecnología',
+        'courses.title': 'Cursos y materias electivas destacadas',
+        'contact.title': 'Contacto',
+        'contact.phoneLabel': 'Teléfono',
+        'contact.copy': 'Copiar',
+        'footer.backToTop': 'Volver arriba',
+        'toast.copied': 'Copiado al portapapeles',
+        'projects.viewRepo': 'Ver repositorio',
+        'projects.privateLabel': 'Proyecto privado / Práctica independiente'
+      },
+      en: {
+        'nav.about': 'About',
+        'nav.experience': 'Experience',
+        'nav.projects': 'Projects',
+        'nav.skills': 'Skills',
+        'nav.contact': 'Contact',
+        'hero.subtitle': 'Final-Year Physics Student – UBA',
+        'hero.summary': 'Undergraduate thesis at the Dynamical Systems Lab. Digital signal processing (DSP), time-series machine learning, Python automation, and digital audio engineering.',
+        'about.title': 'About',
+        'about.bio': 'Final-year Physics student at the University of Buenos Aires (UBA), writing my undergraduate thesis at the Dynamical Systems Lab. I combine mathematical modeling and digital signal processing (DSP) with creativity and a self-taught approach to take ideas from prototype to working software, spanning machine learning on time-series data, digital audio engineering, and Python automation.',
+        'about.meta.locationLabel': 'Location',
+        'about.meta.educationLabel': 'Education',
+        'about.meta.educationValue': 'B.S. in Physics (UBA)',
+        'about.meta.languagesLabel': 'Languages',
+        'about.meta.languagesValue': 'Spanish (Native) · English (Intermediate)',
+        'about.meta.focusLabel': 'Focus',
+        'experience.title': 'Experience',
+        'experience.item1.role': 'Undergraduate Thesis Researcher & Scientific Software Developer',
+        'experience.item1.period': 'Sep 2025 – Present | Buenos Aires, Argentina',
+        'experience.item1.org': 'Dynamical Systems Lab (UBA)',
+        'experience.item1.b1': 'Member of the silent speech decoding project using 3-channel facial surface electromyography (sEMG).',
+        'experience.item1.b2': 'Development of a 3-channel sEMG amplification board and the Ñandú EMG Python platform for real-time acquisition, digital signal processing, and machine learning modeling.',
+        'experience.item2.role': 'Scientific Data Analyst & Python Developer',
+        'experience.item2.period': 'Jan 2026 – Jun 2026 | Remote',
+        'experience.item2.b1': 'Built an interactive georeferenced map in Python for a wildlife conservation and community food security project, aimed at defining territorial preservation zones and camera trap placement.',
+        'projects.title': 'Projects',
+        'skills.title': 'Skills & Education',
+        'skills.cat1.title': 'Programming & Data',
+        'skills.cat1.items': 'Python, NumPy, SciPy, PyQt/PySide6, Git, Linux, LaTeX, AI-assisted & automation workflows.',
+        'skills.cat2.title': 'Modeling & Signals',
+        'skills.cat2.items': 'Digital Signal Processing (DSP), Time-Series Analysis, Machine Learning, Deep Learning.',
+        'skills.cat3.title': 'Hardware & Audio',
+        'skills.cat3.items': 'Data Acquisition (NI-DAQ), Analog Circuits, Digital Audio (DAWs, Acoustics).',
+        'education.title': 'Education',
+        'education.uba.degree': 'Licenciatura en Ciencias Físicas (B.S. / M.S. equiv. in Physics)',
+        'education.uba.status': 'Final year, writing undergraduate thesis',
+        'education.school.degree': 'Technical High School Diploma in Biotechnology',
+        'courses.title': 'Selected Courses & Electives',
+        'contact.title': 'Contact',
+        'contact.phoneLabel': 'Phone',
+        'contact.copy': 'Copy',
+        'footer.backToTop': 'Back to top',
+        'toast.copied': 'Copied to clipboard',
+        'projects.viewRepo': 'View repository',
+        'projects.privateLabel': 'Private / Independent work'
+      }
+    };
+
+    /**
+     * Structured Projects Data (Bilingual)
+     */
+    const PROJECTS = [
+      {
+        id: 'nandu',
+        category: 'science',
+        title: {
+          es: 'Ñandú – Sistema de Adquisición y Análisis EMG (LSD - UBA)',
+          en: 'Ñandú – EMG Acquisition & Analysis System (LSD - UBA)'
+        },
+        description: {
+          es: 'Plataforma científica en Python para captura multicanal en tiempo real (NI-DAQmx), procesamiento digital de señales, visualización, modelado con machine learning y módulo de decodificación facial sobre señales sEMG de 3 canales.',
+          en: 'Scientific Python platform for real-time multichannel acquisition (NI-DAQmx), digital signal processing, visualization, machine learning modeling, and a facial decoding module on 3-channel sEMG signals.'
+        },
+        stack: {
+          es: ['Python', 'PySide6/PyQtGraph', 'NumPy', 'SciPy', 'NI-DAQmx', 'Machine Learning'],
+          en: ['Python', 'PySide6/PyQtGraph', 'NumPy', 'SciPy', 'NI-DAQmx', 'Machine Learning']
+        },
+        repo: 'https://github.com/santiagopradorodriguez/Nandu_SistemadeAdqusicionEMG'
+      },
+      {
+        id: 'sinergia',
+        category: 'science',
+        title: {
+          es: 'Mapa Interactivo Georreferenciado – ONG Sinergia',
+          en: 'Interactive Georeferenced Map – ONG Sinergia'
+        },
+        description: {
+          es: 'Visor georreferenciado en Python desarrollado para la ONG Sinergia para carga, ajuste de escala y edición precisa de puntos territoriales en proyectos de conservación.',
+          en: 'Georeferenced Python viewer built for ONG Sinergia for loading, scaling, and precise editing of territorial points in conservation projects.'
+        },
+        stack: {
+          es: ['Python', 'GeoJSON', 'Visualización interactiva'],
+          en: ['Python', 'GeoJSON', 'Interactive Visualization']
+        },
+        repo: 'https://github.com/santiagopradorodriguez/Mapa-Intercativo-SInergia'
+      },
+      {
+        id: 'cosmic',
+        category: 'audio',
+        title: {
+          es: 'Cosmic Generator',
+          en: 'Cosmic Generator'
+        },
+        description: {
+          es: 'Motor de videos musicales reactivos al audio en Python/Streamlit. Separa pistas musicales y sincroniza sistemas dinámicos no lineales (atractores de Lorenz, fluidos, fractales) y letras con la música.',
+          en: 'Audio-reactive music video engine built with Python and Streamlit. Separates musical stems and synchronizes nonlinear dynamical systems (Lorenz attractors, fluids, fractals) and lyrics with the audio.'
+        },
+        stack: {
+          es: ['Python', 'Streamlit', 'Separación de stems', 'Dinámica no lineal'],
+          en: ['Python', 'Streamlit', 'Stem Separation', 'Nonlinear Dynamics']
+        },
+        repo: 'https://github.com/santiagopradorodriguez/Cosmic-Generator'
+      },
+      {
+        id: 'reaper',
+        category: 'audio',
+        title: {
+          es: 'Audio & DAW Automation Tools (Pipeline REAPER)',
+          en: 'Audio & DAW Automation Tools (REAPER Pipeline)'
+        },
+        description: {
+          es: 'Suite de herramientas y skills en Python para automatizar flujos de producción musical en DAWs (REAPER): afinación vocal y armónica, cuantización rítmica de instrumentos y voces, alineación de sílabas, reemplazo de notas, librería de bajo DI muestreado y renderizado por lotes.',
+          en: 'Suite of Python tools and skills automating DAW music production workflows (REAPER): vocal and harmonic pitch correction, rhythmic quantization for instruments and vocals, syllable alignment, note replacement, custom sampled DI bass library, and batch rendering.'
+        },
+        stack: {
+          es: ['Python', 'DSP de audio', 'MIDI', 'REAPER'],
+          en: ['Python', 'Audio DSP', 'MIDI', 'REAPER']
+        },
+        repo: null
+      },
+      {
+        id: 'music-prod',
+        category: 'audio',
+        title: {
+          es: 'Producción Musical e Ingeniería de Sonido (Autodidacta)',
+          en: 'Music Production & Audio Engineering (Self-Taught)'
+        },
+        description: {
+          es: 'Grabación, mezcla, edición de audio digital y acústica aplicada en DAWs.',
+          en: 'Recording, mixing, digital audio editing, and applied acoustics in DAW environments.'
+        },
+        stack: {
+          es: ['DAWs', 'Audio digital', 'Mezcla', 'Acústica'],
+          en: ['DAWs', 'Digital Audio', 'Mixing', 'Acoustics']
+        },
+        repo: null
+      },
+      {
+        id: 'tars',
+        category: 'software',
+        title: {
+          es: 'TARS – Control Remoto Móvil y por Voz para Entornos de Desarrollo',
+          en: 'TARS – Mobile & Voice Remote Control for Dev Environments'
+        },
+        description: {
+          es: 'Puente web y aplicación móvil (Android APK / PWA) con conexión privada (Tailscale/SSL), reconocimiento de voz offline (Vosk) y notificaciones push para operar entornos de desarrollo con IA de forma remota.',
+          en: 'Web bridge and mobile app (Android APK / PWA) with private networking (Tailscale/SSL), offline voice recognition (Vosk), and push notifications to operate AI development environments remotely.'
+        },
+        stack: {
+          es: ['Python', 'Android/PWA', 'Vosk', 'Edge-TTS', 'Tailscale'],
+          en: ['Python', 'Android/PWA', 'Vosk', 'Edge-TTS', 'Tailscale']
+        },
+        repo: 'https://github.com/santiagopradorodriguez/TARS--AI'
+      },
+      {
+        id: 'heladera',
+        category: 'software',
+        title: {
+          es: 'Amigo de la Heladera',
+          en: 'Amigo de la Heladera'
+        },
+        description: {
+          es: 'Aplicación web en Streamlit para gestión de inventario de alimentos, control de vencimientos y sugerencia de recetas.',
+          en: 'Streamlit web application for food inventory tracking, expiration date alerts, and recipe suggestions.'
+        },
+        stack: {
+          es: ['Python', 'Streamlit'],
+          en: ['Python', 'Streamlit']
+        },
+        repo: 'https://github.com/santiagopradorodriguez/Amigo-de-la-heladera'
+      },
+      {
+        id: 'tuya',
+        category: 'software',
+        title: {
+          es: 'luces_tuya',
+          en: 'luces_tuya'
+        },
+        description: {
+          es: 'Scripts en Python para automatización y control de iluminación inteligente.',
+          en: 'Python scripts for smart lighting control and automation.'
+        },
+        stack: {
+          es: ['Python', 'IoT'],
+          en: ['Python', 'IoT']
+        },
+        repo: 'https://github.com/santiagopradorodriguez/luces_tuya'
+      },
+      {
+        id: 'msi-fan',
+        category: 'software',
+        title: {
+          es: 'msi-fan-control',
+          en: 'msi-fan-control'
+        },
+        description: {
+          es: 'Utilidad en Linux para control de ventiladores y hardware.',
+          en: 'Linux utility for fan curve and hardware control.'
+        },
+        stack: {
+          es: ['Linux', 'HTML/JS'],
+          en: ['Linux', 'HTML/JS']
+        },
+        repo: 'https://github.com/santiagopradorodriguez/msi-fan-control'
+      }
+    ];
+
+    const CATEGORY_META = {
+      all: { es: 'Todos', en: 'All' },
+      science: { es: 'Ciencia & ML', en: 'Science & ML' },
+      audio: { es: 'Audio & Visuales', en: 'Audio & Visuals' },
+      software: { es: 'Software & Automatización', en: 'Software & Automation' }
+    };
+
+    // Application State
+    let currentLang = localStorage.getItem('spr_lang') || 'es';
+    let currentFilter = 'all';
+    let toastTimeout = null;
+
+    /**
+     * Apply selected language across the entire page
+     */
+    function setLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'es';
+      localStorage.setItem('spr_lang', currentLang);
+      document.documentElement.lang = currentLang;
+
+      // Update static data-i18n elements
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[currentLang][key]) {
+          el.textContent = I18N[currentLang][key];
+        }
+      });
+
+      // Update language toggle buttons
+      const btnEs = document.getElementById('lang-es');
+      const btnEn = document.getElementById('lang-en');
+      if (currentLang === 'es') {
+        btnEs.className = 'px-2.5 py-1 rounded bg-surfaceAlt text-accent font-medium transition-colors cursor-pointer';
+        btnEn.className = 'px-2.5 py-1 rounded text-inkMuted hover:text-ink transition-colors cursor-pointer';
+        btnEs.setAttribute('aria-pressed', 'true');
+        btnEn.setAttribute('aria-pressed', 'false');
+      } else {
+        btnEn.className = 'px-2.5 py-1 rounded bg-surfaceAlt text-accent font-medium transition-colors cursor-pointer';
+        btnEs.className = 'px-2.5 py-1 rounded text-inkMuted hover:text-ink transition-colors cursor-pointer';
+        btnEn.setAttribute('aria-pressed', 'true');
+        btnEs.setAttribute('aria-pressed', 'false');
+      }
+
+      renderFilters();
+      renderProjects();
+    }
+
+    /**
+     * Render interactive project category filter buttons with item counts
+     */
+    function renderFilters() {
+      const container = document.getElementById('project-filters');
+      const keys = ['all', 'science', 'audio', 'software'];
+
+      container.innerHTML = keys.map((key) => {
+        const count = key === 'all' ? PROJECTS.length : PROJECTS.filter((p) => p.category === key).length;
+        const isActive = currentFilter === key;
+        const activeClasses = isActive
+          ? 'bg-accent/15 border-accent/60 text-ink'
+          : 'bg-surface border-white/10 text-inkSecondary hover:text-ink hover:border-white/25';
+
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${isActive}"
+            onclick="setFilter('${key}')"
+            class="px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-medium transition-colors cursor-pointer inline-flex items-center gap-2 ${activeClasses}"
+          >
+            <span>${CATEGORY_META[key][currentLang]}</span>
+            <span class="font-mono text-[11px] ${isActive ? 'text-accent' : 'text-inkMuted'}">${count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Update active project filter
+     */
+    function setFilter(filterKey) {
+      currentFilter = filterKey;
+      renderFilters();
+      renderProjects();
+    }
+
+    /**
+     * Render filtered project cards
+     */
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      const filtered = currentFilter === 'all'
+        ? PROJECTS
+        : PROJECTS.filter((p) => p.category === currentFilter);
+
+      grid.innerHTML = filtered.map((project) => {
+        const catLabel = CATEGORY_META[project.category][currentLang];
+        const stackHtml = project.stack[currentLang].map((tag) =>
+          `<span class="font-mono text-[11px] px-2 py-0.5 rounded bg-base border border-white/10 text-inkSecondary">${tag}</span>`
+        ).join('');
+
+        const footerHtml = project.repo
+          ? `<a href="${project.repo}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-mono text-accent hover:text-ink transition-colors">
+               <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                 <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+               </svg>
+               <span>${I18N[currentLang]['projects.viewRepo']}</span>
+               <span aria-hidden="true">↗</span>
+             </a>`
+          : `<span class="text-xs font-mono text-inkMuted">${I18N[currentLang]['projects.privateLabel']}</span>`;
+
+        return `
+          <article class="card-surface rounded-xl p-5 sm:p-6 flex flex-col justify-between h-full">
+            <div>
+              <span class="font-mono text-[11px] uppercase tracking-wider text-accent block mb-2">${catLabel}</span>
+              <h3 class="text-base sm:text-lg font-medium text-ink leading-snug mb-2.5">${project.title[currentLang]}</h3>
+              <p class="text-sm text-inkSecondary leading-relaxed mb-5">${project.description[currentLang]}</p>
+            </div>
+            <div>
+              <div class="flex flex-wrap gap-1.5 mb-4">${stackHtml}</div>
+              <div class="pt-3.5 border-t border-white/10">
+                ${footerHtml}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Copy text to clipboard with iFrame-safe execCommand fallback
+     */
+    function copyText(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+      }
+      document.body.removeChild(textarea);
+      showToast(I18N[currentLang]['toast.copied']);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2200);
+    }
+
+    /**
+     * Print-Ready CV Modal (ES / EN)
+     */
+    function openCvModal(lang) {
+      renderCvContent(lang || currentLang);
+      const modal = document.getElementById('cv-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCvModal() {
+      const modal = document.getElementById('cv-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function renderCvContent(lang) {
+      const isEs = lang === 'es';
+      document.getElementById('cv-modal-title').textContent = isEs ? 'CV — Español (A4)' : 'CV — English (A4)';
+      document.getElementById('cv-print-btn-label').textContent = isEs ? 'Imprimir / Guardar PDF' : 'Print / Save PDF';
+
+      const swEs = document.getElementById('cv-switch-es');
+      const swEn = document.getElementById('cv-switch-en');
+      swEs.className = isEs ? 'px-2 py-0.5 rounded bg-surfaceAlt text-accent font-medium cursor-pointer' : 'px-2 py-0.5 rounded text-inkMuted hover:text-ink cursor-pointer';
+      swEn.className = !isEs ? 'px-2 py-0.5 rounded bg-surfaceAlt text-accent font-medium cursor-pointer' : 'px-2 py-0.5 rounded text-inkMuted hover:text-ink cursor-pointer';
+
+      const area = document.getElementById('cv-print-area');
+      area.innerHTML = `
+        <div class="space-y-5 font-sans">
+          <!-- Header -->
+          <div class="border-b-2 border-neutral-800 pb-3">
+            <h1 class="text-2xl font-bold tracking-tight text-neutral-900">Santiago Prado Rodríguez</h1>
+            <p class="text-sm font-medium text-neutral-700 mt-0.5">${isEs ? 'Estudiante Avanzado de Ciencias Físicas – UBA' : 'Final-Year Physics Student – UBA'}</p>
+            <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-neutral-600 mt-2 font-mono">
+              <span>Colegiales, CABA, Buenos Aires, Argentina</span>
+              <span>santiagopradorodriguez@gmail.com</span>
+              <span>+54 9 11 3806-8468</span>
+              <span>github.com/santiagopradorodriguez</span>
+            </div>
+          </div>
+
+          <!-- Profile -->
+          <div>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-neutral-900 border-b border-neutral-300 pb-1 mb-2">${isEs ? 'Perfil' : 'Profile'}</h2>
+            <p class="text-neutral-800">${I18N[lang]['about.bio']}</p>
+          </div>
+
+          <!-- Experience -->
+          <div>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-neutral-900 border-b border-neutral-300 pb-1 mb-2">${isEs ? 'Experiencia' : 'Experience'}</h2>
+            <div class="space-y-3">
+              <div>
+                <div class="flex justify-between items-baseline gap-2">
+                  <strong class="text-neutral-900">${I18N[lang]['experience.item1.role']}</strong>
+                  <span class="text-xs font-mono text-neutral-600 shrink-0">${I18N[lang]['experience.item1.period']}</span>
+                </div>
+                <p class="text-xs font-medium text-neutral-700 mb-1">${I18N[lang]['experience.item1.org']}</p>
+                <ul class="list-disc ml-4 space-y-1 text-neutral-800">
+                  <li>${I18N[lang]['experience.item1.b1']}</li>
+                  <li>${I18N[lang]['experience.item1.b2']}</li>
+                </ul>
+              </div>
+              <div>
+                <div class="flex justify-between items-baseline gap-2">
+                  <strong class="text-neutral-900">${I18N[lang]['experience.item2.role']}</strong>
+                  <span class="text-xs font-mono text-neutral-600 shrink-0">${I18N[lang]['experience.item2.period']}</span>
+                </div>
+                <p class="text-xs font-medium text-neutral-700 mb-1">ONG Sinergia</p>
+                <ul class="list-disc ml-4 space-y-1 text-neutral-800">
+                  <li>${I18N[lang]['experience.item2.b1']}</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Education -->
+          <div>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-neutral-900 border-b border-neutral-300 pb-1 mb-2">${isEs ? 'Educación y Cursos' : 'Education & Courses'}</h2>
+            <ul class="space-y-1.5 text-neutral-800">
+              <li><strong>${I18N[lang]['education.uba.degree']}</strong> — Universidad de Buenos Aires (UBA), FCEyN (${I18N[lang]['education.uba.status']}).</li>
+              <li><strong>${I18N[lang]['education.school.degree']}</strong> — Institución Educativa La Merced.</li>
+              <li class="text-xs text-neutral-700 pt-1">
+                <strong>${isEs ? 'Cursos destacados:' : 'Selected courses:'}</strong>
+                Métodos matemáticos para la neurociencia de sistemas y del comportamiento (Sara Solla, DF-UBA);
+                Física y Música: Dinámica no lineal aplicada a la acústica (DF-UBA);
+                Sistemas Complejos / Neurociencia; Exactas Programa 2023.
+              </li>
+            </ul>
+          </div>
+
+          <!-- Selected Projects -->
+          <div>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-neutral-900 border-b border-neutral-300 pb-1 mb-2">${isEs ? 'Proyectos Seleccionados' : 'Selected Projects'}</h2>
+            <ul class="space-y-1.5 text-neutral-800">
+              ${PROJECTS.slice(0, 6).map((p) => `
+                <li>
+                  <strong>${p.title[lang]}:</strong> ${p.description[lang]}
+                  <span class="font-mono text-[11px] text-neutral-600">[${p.stack[lang].join(', ')}]</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <!-- Skills & Languages -->
+          <div>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-neutral-900 border-b border-neutral-300 pb-1 mb-2">${isEs ? 'Habilidades e Idiomas' : 'Skills & Languages'}</h2>
+            <ul class="space-y-1 text-neutral-800">
+              <li><strong>${I18N[lang]['skills.cat1.title']}:</strong> ${I18N[lang]['skills.cat1.items']}</li>
+              <li><strong>${I18N[lang]['skills.cat2.title']}:</strong> ${I18N[lang]['skills.cat2.items']}</li>
+              <li><strong>${I18N[lang]['skills.cat3.title']}:</strong> ${I18N[lang]['skills.cat3.items']}</li>
+              <li><strong>${I18N[lang]['about.meta.languagesLabel']}:</strong> ${I18N[lang]['about.meta.languagesValue']}</li>
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * Subtle Real-Time 3-Channel sEMG / Oscilloscope Background Canvas
+     * Pauses automatically when offscreen or if prefers-reduced-motion is active.
+     */
+    function initSignalCanvas() {
+      const canvas = document.getElementById('signal-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let width = 0;
+      let height = 0;
+      let phase = 0;
+      let isVisible = true;
+      let rafId = null;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = canvas.clientWidth;
+        height = canvas.clientHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (prefersReduced) drawFrame();
+      }
+
+      function drawFrame() {
+        ctx.clearRect(0, 0, width, height);
+
+        const channels = [
+          { yRatio: 0.28, amp: 14, freq: 0.0085, speed: 0.012, offset: 0 },
+          { yRatio: 0.54, amp: 18, freq: 0.0110, speed: 0.016, offset: 2.1 },
+          { yRatio: 0.78, amp: 12, freq: 0.0070, speed: 0.010, offset: 4.3 }
+        ];
+
+        channels.forEach((ch) => {
+          const baseY = height * ch.yRatio;
+          ctx.beginPath();
+          ctx.strokeStyle = 'rgba(125, 166, 184, 0.14)';
+          ctx.lineWidth = 1;
+
+          for (let x = 0; x <= width; x += 4) {
+            const envelope = 0.45 + 0.55 * Math.sin(x * 0.003 + phase * 0.5 + ch.offset);
+            const y = baseY +
+              Math.sin(x * ch.freq + phase * ch.speed * 60 + ch.offset) * ch.amp * envelope +
+              Math.sin(x * ch.freq * 2.7 - phase * 0.9) * (ch.amp * 0.35) * envelope;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        });
+      }
+
+      function animate() {
+        if (!isVisible || prefersReduced) {
+          rafId = null;
+          return;
+        }
+        phase += 0.015;
+        drawFrame();
+        rafId = requestAnimationFrame(animate);
+      }
+
+      // Pause when hero leaves viewport
+      const observer = new IntersectionObserver((entries) => {
+        isVisible = entries[0].isIntersecting;
+        if (isVisible && !rafId && !prefersReduced) {
+          animate();
+        }
+      }, { threshold: 0.05 });
+
+      observer.observe(canvas);
+      window.addEventListener('resize', resize);
+      resize();
+      if (!prefersReduced) animate();
+    }
+
+    /**
+     * Initialize UI interactions, observers, and event listeners
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      // Language toggle handlers
+      document.getElementById('lang-es').addEventListener('click', () => setLanguage('es'));
+      document.getElementById('lang-en').addEventListener('click', () => setLanguage('en'));
+
+      // Mobile drawer toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      mobileBtn.addEventListener('click', () => {
+        const isHidden = mobileDrawer.classList.toggle('hidden');
+        mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileDrawer.classList.add('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Escape key closes modal or mobile menu
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeCvModal();
+          mobileDrawer.classList.add('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // Active navigation link highlighting via IntersectionObserver
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const navObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            navLinks.forEach((link) => {
+              link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+            });
+          }
+        });
+      }, { rootMargin: '-35% 0px -55% 0px' });
+
+      sections.forEach((sec) => navObserver.observe(sec));
+
+      // Scroll reveal observer
+      const revealEls = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      revealEls.forEach((el) => revealObserver.observe(el));
+
+      // Initial render
+      setLanguage(currentLang);
+      initSignalCanvas();
+    });
+  </script>
+</body>
+</html>
