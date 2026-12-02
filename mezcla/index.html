@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mezcla &amp; Mastering — Santiago Prado Rodríguez</title>
+  <meta name="description" content="Servicios profesionales de mezcla y mastering digital. Enfoque técnico basado en DSP, acústica y producción musical en REAPER." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            base: '#1E1E1E',
+            surface: '#262425',
+            surfaceAlt: '#2B292A',
+            ink: '#F5F5F5',
+            inkSecondary: '#B8B5B6',
+            inkMuted: '#8A8688',
+            accent: '#7DA6B8',
+            cta: '#EAE6E1',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-base: #1E1E1E;
+      --bg-surface: #262425;
+      --bg-surface-alt: #2B292A;
+      --border-subtle: rgba(245, 245, 245, 0.10);
+      --border-hover: rgba(245, 245, 245, 0.24);
+      --text-primary: #F5F5F5;
+      --text-secondary: #B8B5B6;
+      --text-muted: #8A8688;
+      --accent: #7DA6B8;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .card-surface {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .card-surface:hover {
+      border-color: var(--border-hover);
+      background-color: var(--bg-surface-alt);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1E1E1E;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #383536;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4C484A;
+    }
+  </style>
+</head>
+<body class="bg-base text-ink selection:bg-accent/30 selection:text-ink">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-base/85 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="../" class="font-mono text-xs sm:text-sm text-inkSecondary hover:text-ink transition-colors flex items-center gap-2">
+        <span class="text-accent">&larr;</span>
+        <span>Santiago Prado Rodríguez</span>
+      </a>
+      <nav class="hidden sm:flex items-center gap-6 text-sm text-inkSecondary">
+        <a href="#demos" class="hover:text-ink transition-colors">Demos A/B</a>
+        <a href="#tarifas" class="hover:text-ink transition-colors">Paquetes</a>
+        <a href="#flujo" class="hover:text-ink transition-colors">Entrega de Stems</a>
+        <a href="#contacto" class="px-3.5 py-1.5 rounded-lg bg-cta text-base font-medium hover:bg-white transition-colors">Enviar proyecto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-5 sm:px-8">
+
+    <!-- Hero -->
+    <section class="py-16 sm:py-24 border-b border-white/10">
+      <div class="max-w-3xl">
+        <p class="font-mono text-xs uppercase tracking-widest text-accent mb-4">
+          Ingeniería de Audio &amp; DSP
+        </p>
+        <h1 class="text-3xl sm:text-5xl font-semibold tracking-tight leading-tight mb-6">
+          Mezcla y Mastering con criterio musical y precisión técnica.
+        </h1>
+        <p class="text-base sm:text-lg text-inkSecondary leading-relaxed mb-8">
+          Llevo tus pistas crudas a un estándar listo para distribución en plataformas (Spotify, Apple Music, YouTube) y vinilo/CD, combinando producción en REAPER, edición quirúrgica de tiempo y afinación, y análisis espectral y dinámico.
+        </p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#contacto" class="px-5 py-2.5 rounded-lg bg-cta text-base font-medium text-sm hover:bg-white transition-colors">
+            Cotizar / Enviar stems
+          </a>
+          <a href="#demos" class="px-5 py-2.5 rounded-lg border border-white/15 text-ink text-sm hover:border-white/35 hover:bg-surface transition-colors">
+            Escuchar demos Antes / Después
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-12 pt-8 border-t border-white/10">
+        <div>
+          <p class="font-mono text-xs text-inkMuted mb-1">FORMATO</p>
+          <p class="text-sm font-medium">WAV 24-bit / 48 kHz</p>
+        </div>
+        <div>
+          <p class="font-mono text-xs text-inkMuted mb-1">LOUDNESS</p>
+          <p class="text-sm font-medium">Calibrado a -14 / -9 LUFS</p>
+        </div>
+        <div>
+          <p class="font-mono text-xs text-inkMuted mb-1">TIEMPO DE ENTREGA</p>
+          <p class="text-sm font-medium">3 a 5 días hábiles</p>
+        </div>
+        <div>
+          <p class="font-mono text-xs text-inkMuted mb-1">REVISIONES</p>
+          <p class="text-sm font-medium">Incluidas por etapa</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demos A/B -->
+    <section id="demos" class="py-16 sm:py-20 border-b border-white/10 reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-accent mb-2">Portfolio sonoro</p>
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">Comparativa Antes / Después</h2>
+        </div>
+        <p class="text-sm text-inkSecondary max-w-md">
+          Alterná en tiempo real entre la mezcla cruda y la versión final procesada sin perder el punto de reproducción.
+        </p>
+      </div>
+
+      <div id="demo-list" class="grid gap-5">
+        <!-- Renderizado por JS -->
+      </div>
+    </section>
+
+    <!-- Paquetes y Tarifas -->
+    <section id="tarifas" class="py-16 sm:py-20 border-b border-white/10 reveal">
+      <div class="mb-10">
+        <p class="font-mono text-xs uppercase tracking-widest text-accent mb-2">Servicios</p>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight mb-3">Paquetes y Tarifas</h2>
+        <p class="text-sm text-inkSecondary max-w-2xl">
+          Valores orientativos según cantidad de pistas y complejidad. Escribime con un demo o referencia para pasarte un presupuesto exacto para tu proyecto.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Mastering -->
+        <div class="card-surface rounded-xl p-6 flex flex-col justify-between">
+          <div>
+            <p class="font-mono text-xs text-accent uppercase tracking-wider mb-2">Etapa Final</p>
+            <h3 class="text-xl font-semibold mb-1">Mastering Estéreo</h3>
+            <p class="text-2xl font-mono font-medium text-ink my-4">Consultar</p>
+            <p class="text-sm text-inkSecondary mb-6">
+              Para mezclas ya cerradas que necesitan balance tonal, pegada, imagen estéreo y nivel competitivo para plataformas.
+            </p>
+            <ul class="space-y-2.5 text-sm text-inkSecondary mb-8">
+              <li class="flex items-start gap-2.5">
+                <span class="text-accent font-mono">-</span>
+                <span>Master WAV 24-bit y MP3 320 kbps</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-accent font-mono">-</span>
+                <span>Control True Peak (-1.0 dBTP) sin clipping</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-accent font-mono">-</span>
+                <span>2 rondas de revisión incluidas</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-accent font-mono">-</span>
+                <span>Entrega en 48–72 hs</span>
+              </li>
+            </ul>
+          </div>
+          <a href="#contacto" data-plan="Mastering Estéreo" class="select-plan block text-center py-2.5 px-4 rounded-lg border border-white/15 hover:border-white/35 text-sm font-medium transition-colors">
+            Solicitar Mastering
+          </a>
+        </div>
+
+        <!-- Mezcla + Mastering Single -->
+        <div class="card-surface rounded-xl p-6 flex flex-col justify-between border-accent/40">
+          <div>
+            <p class="font-mono text-xs text-accent uppercase tracking-wider mb-2">Más elegido</p>
+            <h3 class="text-xl font-semibold mb-1">Mezcla + Mastering</h3>
+            <p class="text-2xl font-mono font-medium text-ink my-4">Consultar</p>
+            <p class="text-sm text-inkSecondary mb-6">
+              Servicio completo por canción: limpieza, edición, balance, automatizaciones, efectos y mastering final.
+            </p>
+            <ul class="space-y-2.5 text-sm text-inkSecondary mb-8">
+              <li class="flex items-start gap-2.5">
+                <span class="text-accent font-mono">-</span>
+                <span>Limpieza de ruidos, fades y edición de tiempo</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-accent font-mono">-</span>
+                <span>Afinación vocal transparente (bajo pedido)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-accent font-mono">-</span>
+                <span>3 rondas de revisión + versión instrumental</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-accent font-mono">-</span>
+                <span>Entrega de stems procesados opcional</span>
+              </li>
+            </ul>
+          </div>
+          <a href="#contacto" data-plan="Mezcla + Mastering (Single)" class="select-plan block text-center py-2.5 px-4 rounded-lg bg-cta text-base hover:bg-white text-sm font-medium transition-colors">
+            Cotizar Single
+          </a>
+        </div>
+
+        <!-- EP / Álbum -->
+        <div class="card-surface rounded-xl p-6 flex flex-col justify-between">
+          <div>
+            <p class="font-mono text-xs text-accent uppercase tracking-wider mb-2">Producción Integral</p>
+            <h3 class="text-xl font-semibold mb-1">EP / Álbum (4+ temas)</h3>
+            <p class="text-2xl font-mono font-medium text-ink my-4">Descuento por pack</p>
+            <p class="text-sm text-inkSecondary mb-6">
+              Cohesión sonora entre todas las canciones del disco, continuidad de volumen y estética compartida.
+            </p>
+            <ul class="space-y-2.5 text-sm text-inkSecondary mb-8">
+              <li class="flex items-start gap-2.5">
+                <span class="text-accent font-mono">-</span>
+                <span>Tarifa reducida por cantidad de canciones</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-accent font-mono">-</span>
+                <span>Secuenciado, silencios y transiciones de álbum</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-accent font-mono">-</span>
+                <span>Revisiones por tema y escucha grupal</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-accent font-mono">-</span>
+                <span>Versiones para vivo (backing tracks) si necesitás</span>
+              </li>
+            </ul>
+          </div>
+          <a href="#contacto" data-plan="EP / Álbum" class="select-plan block text-center py-2.5 px-4 rounded-lg border border-white/15 hover:border-white/35 text-sm font-medium transition-colors">
+            Consultar por EP / Álbum
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flujo de Trabajo y Especificaciones -->
+    <section id="flujo" class="py-16 sm:py-20 border-b border-white/10 reveal">
+      <div class="grid lg:grid-cols-2 gap-12">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-accent mb-2">Metodología</p>
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight mb-8">Cómo trabajamos</h2>
+
+          <div class="space-y-6">
+            <div class="flex gap-4">
+              <span class="font-mono text-sm text-accent pt-0.5">01</span>
+              <div>
+                <h3 class="font-medium text-ink mb-1">Envío de pistas y referencias</h3>
+                <p class="text-sm text-inkSecondary leading-relaxed">
+                  Subís tus pistas consolidadas a Google Drive, WeTransfer o Dropbox junto con 1 o 2 canciones de referencia que marquen el norte estético.
+                </p>
+              </div>
+            </div>
+            <div class="flex gap-4">
+              <span class="font-mono text-sm text-accent pt-0.5">02</span>
+              <div>
+                <h3 class="font-medium text-ink mb-1">Primera versión y feedback</h3>
+                <p class="text-sm text-inkSecondary leading-relaxed">
+                  En 3 a 5 días hábiles te envío la primera mezcla. Me pasás tus anotaciones con marcas de tiempo exactas (ej. "01:12 subir voz líder").
+                </p>
+              </div>
+            </div>
+            <div class="flex gap-4">
+              <span class="font-mono text-sm text-accent pt-0.5">03</span>
+              <div>
+                <h3 class="font-medium text-ink mb-1">Mastering y entrega final</h3>
+                <p class="text-sm text-inkSecondary leading-relaxed">
+                  Aprobada la mezcla, cerramos el mastering y te entrego los archivos finales listos para subir a distribuidoras.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-surface rounded-xl p-6 sm:p-8">
+          <p class="font-mono text-xs uppercase tracking-widest text-accent mb-2">Checklist técnico</p>
+          <h3 class="text-xl font-semibold mb-4">Cómo exportar tus pistas</h3>
+          <ul class="space-y-3 text-sm text-inkSecondary">
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-accent">[1]</span>
+              <span><strong class="text-ink font-medium">Formato:</strong> WAV o AIFF a 24-bit (44.1 kHz o 48 kHz, igual que la sesión original).</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-accent">[2]</span>
+              <span><strong class="text-ink font-medium">Sincronía:</strong> Todas las pistas exportadas desde el compás 1 (<code class="font-mono text-xs bg-base px-1.5 py-0.5 rounded">00:00</code>) para que calzen sin desfasajes.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-accent">[3]</span>
+              <span><strong class="text-ink font-medium">Headroom:</strong> Sin limitadores ni clippers en el Master Bus; picos ideales entre -6 dBFS y -3 dBFS.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-accent">[4]</span>
+              <span><strong class="text-ink font-medium">Pistas limpias:</strong> Desactivá reverbs, delays y compresión del bus si querés que los trabaje desde cero (o incluí una versión "wet" si es parte del diseño sonoro).</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-accent">[5]</span>
+              <span><strong class="text-ink font-medium">Nomenclatura:</strong> Nombrá cada archivo claro (ej. <code class="font-mono text-xs bg-base px-1.5 py-0.5 rounded">01_Kick.wav</code>, <code class="font-mono text-xs bg-base px-1.5 py-0.5 rounded">05_VozLead.wav</code>) e indicá el BPM.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="py-16 sm:py-20 reveal">
+      <div class="grid lg:grid-cols-5 gap-10">
+        <div class="lg:col-span-2">
+          <p class="font-mono text-xs uppercase tracking-widest text-accent mb-2">Contacto</p>
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight mb-4">Mandame tu proyecto</h2>
+          <p class="text-sm text-inkSecondary leading-relaxed mb-6">
+            Completá los datos de tu canción o escribime directo por mail. Si ya tenés los stems subidos, pegá el link y lo escuchamos.
+          </p>
+
+          <div class="space-y-3">
+            <a href="mailto:santiagopradorodriguez@gmail.com?subject=Consulta%20Mezcla%20%2F%20Mastering" class="card-surface rounded-xl p-4 flex items-center justify-between gap-3 group">
+              <div>
+                <p class="font-mono text-xs text-inkMuted">Email directo</p>
+                <p class="text-sm text-ink group-hover:text-accent transition-colors">santiagopradorodriguez@gmail.com</p>
+              </div>
+              <span class="font-mono text-xs text-accent">&rarr;</span>
+            </a>
+
+            <a id="whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden card-surface rounded-xl p-4 items-center justify-between gap-3 group">
+              <div>
+                <p class="font-mono text-xs text-inkMuted">WhatsApp</p>
+                <p class="text-sm text-ink group-hover:text-accent transition-colors">Escribir por WhatsApp</p>
+              </div>
+              <span class="font-mono text-xs text-accent">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <form id="quote-form" class="lg:col-span-3 card-surface rounded-xl p-6 sm:p-8 space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="nombre" class="block font-mono text-xs text-inkSecondary mb-1.5">Nombre / Banda</label>
+              <input id="nombre" type="text" required placeholder="Ej. Los Cóndores" class="w-full rounded-lg bg-base border border-white/15 px-3.5 py-2.5 text-sm text-ink placeholder:text-inkMuted focus:outline-none focus:border-accent" />
+            </div>
+            <div>
+              <label for="servicio" class="block font-mono text-xs text-inkSecondary mb-1.5">Servicio</label>
+              <select id="servicio" class="w-full rounded-lg bg-base border border-white/15 px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-accent">
+                <option value="Mezcla + Mastering (Single)">Mezcla + Mastering (Single)</option>
+                <option value="Mastering Estéreo">Mastering Estéreo</option>
+                <option value="EP / Álbum">EP / Álbum (4+ temas)</option>
+                <option value="Edición / Afinación vocal">Edición / Afinación vocal</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="pistas" class="block font-mono text-xs text-inkSecondary mb-1.5">Cantidad aprox. de pistas</label>
+              <input id="pistas" type="text" placeholder="Ej. 24 pistas" class="w-full rounded-lg bg-base border border-white/15 px-3.5 py-2.5 text-sm text-ink placeholder:text-inkMuted focus:outline-none focus:border-accent" />
+            </div>
+            <div>
+              <label for="link-stems" class="block font-mono text-xs text-inkSecondary mb-1.5">Link a demo o stems (opcional)</label>
+              <input id="link-stems" type="url" placeholder="https://drive.google.com/..." class="w-full rounded-lg bg-base border border-white/15 px-3.5 py-2.5 text-sm text-ink placeholder:text-inkMuted focus:outline-none focus:border-accent" />
+            </div>
+          </div>
+
+          <div>
+            <label for="notas" class="block font-mono text-xs text-inkSecondary mb-1.5">Género, referencias y comentarios</label>
+            <textarea id="notas" rows="3" placeholder="Contame el estilo, bandas de referencia o fecha límite si tenés lanzamiento..." class="w-full rounded-lg bg-base border border-white/15 px-3.5 py-2.5 text-sm text-ink placeholder:text-inkMuted focus:outline-none focus:border-accent"></textarea>
+          </div>
+
+          <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-cta text-base font-medium text-sm hover:bg-white transition-colors">
+            Abrir consulta en mi correo
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-white/10 py-8 mt-8">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-inkMuted">
+      <p>Santiago Prado Rodríguez — Mezcla &amp; Mastering</p>
+      <a href="../" class="hover:text-ink transition-colors">Volver al portfolio principal</a>
+    </div>
+  </footer>
+
+  <script>
+    // Configuración opcional de WhatsApp: poné tu número con código de país (ej. "5491112345678")
+    const WHATSAPP_NUMBER = '';
+
+    // Configuración de demos Antes / Después.
+    // Cuando subas tus archivos a /mezcla/audio/, actualizá beforeUrl y afterUrl.
+    const DEMOS = [
+      {
+        id: 'demo-1',
+        title: 'Demo 01 — Rock Alternativo (Ejemplo)',
+        meta: '28 pistas · -9.2 LUFS · REAPER + DSP',
+        beforeUrl: '',
+        afterUrl: '',
+      },
+      {
+        id: 'demo-2',
+        title: 'Demo 02 — Pop / Indie Vocal (Ejemplo)',
+        meta: '18 pistas · -10.5 LUFS · Afinación & Mastering',
+        beforeUrl: '',
+        afterUrl: '',
+      },
+    ];
+
+    if (WHATSAPP_NUMBER) {
+      const wa = document.getElementById('whatsapp-link');
+      wa.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hola Santiago, te escribo por un servicio de mezcla/mastering.')}`;
+      wa.classList.remove('hidden');
+      wa.classList.add('flex');
+    }
+
+    // Sintetizador de prueba cuando todavía no hay MP3 subidos
+    function createFallbackSynth() {
+      let ctx = null;
+      let osc = null;
+      let gain = null;
+      let filter = null;
+      let playing = false;
+      let mode = 'after';
+
+      function start() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!ctx) ctx = new AudioCtx();
+        if (ctx.state === 'suspended') ctx.resume();
+
+        osc = ctx.createOscillator();
+        filter = ctx.createBiquadFilter();
+        gain = ctx.createGain();
+
+        osc.type = 'sawtooth';
+        osc.frequency.value = 110;
+        filter.type = 'lowpass';
+        applyMode();
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        playing = true;
+      }
+
+      function applyMode() {
+        if (!filter || !gain) return;
+        if (mode === 'before') {
+          filter.frequency.value = 420;
+          gain.gain.value = 0.04;
+        } else {
+          filter.frequency.value = 2600;
+          gain.gain.value = 0.08;
+        }
+      }
+
+      function stop() {
+        if (osc) {
+          osc.stop();
+          osc.disconnect();
+          osc = null;
+        }
+        playing = false;
+      }
+
+      return {
+        toggle() {
+          if (playing) stop();
+          else start();
+          return playing;
+        },
+        setMode(newMode) {
+          mode = newMode;
+          applyMode();
+        },
+        stop,
+        isPlaying: () => playing,
+      };
+    }
+
+    function renderDemos() {
+      const container = document.getElementById('demo-list');
+      let activePlayerStop = null;
+
+      DEMOS.forEach((demo) => {
+        const hasAudio = Boolean(demo.beforeUrl && demo.afterUrl);
+        const card = document.createElement('div');
+        card.className = 'card-surface rounded-xl p-5 sm:p-6';
+
+        card.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h3 class="text-base sm:text-lg font-medium text-ink">${demo.title}</h3>
+              <p class="font-mono text-xs text-inkMuted mt-1">${demo.meta}${hasAudio ? '' : ' · Tono de prueba (subí tus MP3 en mezcla/audio/)'}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="inline-flex rounded-lg bg-base p-1 border border-white/10" role="group">
+                <button type="button" data-mode="before" class="mode-btn px-3 py-1 rounded-md text-xs font-mono text-inkSecondary hover:text-ink transition-colors">
+                  Antes
+                </button>
+                <button type="button" data-mode="after" class="mode-btn px-3 py-1 rounded-md text-xs font-mono bg-accent text-base font-medium transition-colors">
+                  Después
+                </button>
+              </div>
+              <button type="button" class="play-btn px-4 py-1.5 rounded-lg bg-cta text-base text-xs font-medium hover:bg-white transition-colors min-w-[92px]">
+                Reproducir
+              </button>
+            </div>
+          </div>
+          <div class="mt-4 flex items-center gap-3">
+            <span class="time-label font-mono text-xs text-inkMuted w-10">0:00</span>
+            <input type="range" min="0" max="100" value="0" class="seek-bar w-full accent-[#7DA6B8] cursor-pointer" ${hasAudio ? '' : 'disabled'} />
+            <span class="duration-label font-mono text-xs text-inkMuted w-10 text-right">${hasAudio ? '0:00' : 'Test'}</span>
+          </div>
+        `;
+
+        const playBtn = card.querySelector('.play-btn');
+        const modeBtns = card.querySelectorAll('.mode-btn');
+        const seekBar = card.querySelector('.seek-bar');
+        const timeLabel = card.querySelector('.time-label');
+        const durationLabel = card.querySelector('.duration-label');
+
+        let currentMode = 'after';
+
+        if (hasAudio) {
+          const audioBefore = new Audio(demo.beforeUrl);
+          const audioAfter = new Audio(demo.afterUrl);
+          audioBefore.preload = 'metadata';
+          audioAfter.preload = 'metadata';
+
+          const fmt = (sec) => {
+            if (!isFinite(sec)) return '0:00';
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+          };
+
+          audioAfter.addEventListener('loadedmetadata', () => {
+            durationLabel.textContent = fmt(audioAfter.duration);
+          });
+
+          const getActive = () => (currentMode === 'before' ? audioBefore : audioAfter);
+          const getInactive = () => (currentMode === 'before' ? audioAfter : audioBefore);
+
+          const syncTimeUI = () => {
+            const active = getActive();
+            if (active.duration) {
+              seekBar.value = (active.currentTime / active.duration) * 100;
+              timeLabel.textContent = fmt(active.currentTime);
+            }
+          };
+
+          audioBefore.addEventListener('timeupdate', syncTimeUI);
+          audioAfter.addEventListener('timeupdate', syncTimeUI);
+
+          const stopThis = () => {
+            audioBefore.pause();
+            audioAfter.pause();
+            playBtn.textContent = 'Reproducir';
+          };
+
+          playBtn.addEventListener('click', () => {
+            const active = getActive();
+            if (active.paused) {
+              if (activePlayerStop && activePlayerStop !== stopThis) activePlayerStop();
+              activePlayerStop = stopThis;
+              active.play();
+              playBtn.textContent = 'Pausar';
+            } else {
+              stopThis();
+            }
+          });
+
+          modeBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const nextMode = btn.dataset.mode;
+              if (nextMode === currentMode) return;
+              const prev = getActive();
+              const wasPlaying = !prev.paused;
+              const t = prev.currentTime;
+              prev.pause();
+              currentMode = nextMode;
+              const next = getActive();
+              next.currentTime = t;
+              if (wasPlaying) next.play();
+
+              modeBtns.forEach((b) => {
+                b.className = b.dataset.mode === currentMode
+                  ? 'mode-btn px-3 py-1 rounded-md text-xs font-mono bg-accent text-base font-medium transition-colors'
+                  : 'mode-btn px-3 py-1 rounded-md text-xs font-mono text-inkSecondary hover:text-ink transition-colors';
+              });
+            });
+          });
+
+          seekBar.addEventListener('input', () => {
+            const active = getActive();
+            if (active.duration) {
+              const target = (seekBar.value / 100) * active.duration;
+              audioBefore.currentTime = target;
+              audioAfter.currentTime = target;
+            }
+          });
+        } else {
+          const synth = createFallbackSynth();
+          const stopThis = () => {
+            synth.stop();
+            playBtn.textContent = 'Reproducir';
+          };
+
+          playBtn.addEventListener('click', () => {
+            if (!synth.isPlaying()) {
+              if (activePlayerStop && activePlayerStop !== stopThis) activePlayerStop();
+              activePlayerStop = stopThis;
+            }
+            const nowPlaying = synth.toggle();
+            playBtn.textContent = nowPlaying ? 'Pausar' : 'Reproducir';
+          });
+
+          modeBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              currentMode = btn.dataset.mode;
+              synth.setMode(currentMode);
+              modeBtns.forEach((b) => {
+                b.className = b.dataset.mode === currentMode
+                  ? 'mode-btn px-3 py-1 rounded-md text-xs font-mono bg-accent text-base font-medium transition-colors'
+                  : 'mode-btn px-3 py-1 rounded-md text-xs font-mono text-inkSecondary hover:text-ink transition-colors';
+              });
+            });
+          });
+        }
+
+        container.appendChild(card);
+      });
+    }
+
+    renderDemos();
+
+    // Seleccionar paquete desde las tarjetas de tarifas
+    document.querySelectorAll('.select-plan').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const select = document.getElementById('servicio');
+        const plan = btn.dataset.plan;
+        if (plan) select.value = plan;
+      });
+    });
+
+    // Formulario a mailto
+    document.getElementById('quote-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value.trim();
+      const servicio = document.getElementById('servicio').value;
+      const pistas = document.getElementById('pistas').value.trim() || 'No especificado';
+      const link = document.getElementById('link-stems').value.trim() || 'A enviar';
+      const notas = document.getElementById('notas').value.trim() || '-';
+
+      const subject = `[${servicio}] Consulta de ${nombre}`;
+      const body = [
+        `Hola Santiago,`,
+        ``,
+        `Te escribo por un servicio de: ${servicio}`,
+        `Proyecto / Banda: ${nombre}`,
+        `Cantidad de pistas: ${pistas}`,
+        `Link a stems / demo: ${link}`,
+        ``,
+        `Notas y referencias:`,
+        notas,
+      ].join('\n');
+
+      window.location.href = `mailto:santiagopradorodriguez@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+
+    // Reveal on scroll
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
